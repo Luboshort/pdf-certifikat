@@ -1,0 +1,100 @@
+# PDF certifikát
+
+[Čeština](README.md) | **English**
+
+Checks and converts print PDFs to **PDF/X-1a, X-3 and X-4** for FOGRA printing conditions (FOGRA39 by
+default). It checks ink coverage, image resolution, fonts, lines, overprint, bleed, the trimmed size given
+in the file name, spot colours and the PDF/X structure. For every file it creates a print inspection
+certificate – optionally verified in Adobe Acrobat Pro and digitally signed.
+
+---
+
+## Requirements
+
+- Mac with **Apple Silicon** (M1 or later)
+- **macOS 14** or later
+- Optional: **Adobe Acrobat Pro** – for the final Preflight verification
+- Nothing else (no Python, Ghostscript or Homebrew) – everything is included in the app
+
+## Installation
+
+Open **Terminal** (Applications › Utilities › Terminal), paste this command and press Enter:
+
+```
+curl -fsSL https://raw.githubusercontent.com/Luboshort/pdf-certifikat/main/install.sh | bash
+```
+
+The command downloads the latest full app (about 160 MB), installs it and launches it. It installs into
+**Applications**; if you have no rights there (e.g. a company Mac), into your user **Applications** folder
+(`~/Applications`). Run the same command at any time to reinstall.
+
+<details>
+<summary>Manual installation without Terminal (alternative)</summary>
+
+1. Download **[PDFCertifikat-macOS.zip](https://github.com/Luboshort/pdf-certifikat/releases/download/aplikace/PDFCertifikat-macOS.zip)**
+   (do not download the `PDFCertifikat-update-…` files attached to individual versions – they are used
+   for updates only).
+2. Unzip it and drag **PDF certifikát** into **Applications** or your user **Applications** folder.
+3. In Terminal, remove the quarantine flag once – depending on where you put the app:
+
+   ```
+   xattr -dr com.apple.quarantine "/Applications/PDF certifikát.app"
+   xattr -dr com.apple.quarantine ~/Applications/"PDF certifikát.app"
+   ```
+
+   The app is not signed with an Apple certificate; without this step macOS will not open it, or it is
+   checked for a long time on first launch (the icon just bounces in the Dock).
+4. Launch **PDF certifikát**.
+
+</details>
+
+> If macOS still blocks the app: **System Settings › Privacy & Security**, at the bottom next to the
+> message about PDF certifikát click **Open Anyway**.
+
+## Updates
+
+After every launch the app checks whether a new version is available. If so, it offers it together with
+the release notes – just click **Update**. The app downloads the new version, quits and reopens in the
+new version a few seconds later. Settings, presets and the signing password are kept.
+
+Manual check: menu **PDF certifikát › Check for Updates…**
+
+## Quick start
+
+1. Switch the app to English in the window's toolbar at the top left, next to the app name (**CZ | EN**).
+2. At the top left choose a **preset** (e.g. *Default X-1a FOGRA39* or *GWG Sheetfed offset CMYK*).
+3. **Drop PDFs** (or a whole folder) into the window.
+4. After the check you will see the result **Passed / Passed with warnings / Failed**, a list of findings
+   and a preview of each finding – composite, individual separations, the ink coverage map and
+   overprinting areas highlighted in yellow.
+5. The resulting **PDF/X** and the **certificate** in the app's language are saved to the folder
+   **`<file name>_certification`** next to the original. The report and previews are only available
+   while you work in the app.
+
+Detailed settings (inspection limits, colour conversion, saving, signing, Acrobat) are opened with the
+**Edit…** buttons in the left panel or via **PDF certifikát › Settings…** (⌘,).
+
+### PDF/X versions
+
+A regular PDF is converted to the chosen standard. A file that already is PDF/X of a different version
+(e.g. PDF/X-4 while PDF/X-1a is selected) is **not converted** – the app reports an error and creates only
+the certificate. Choose the standard that matches the file, or export the file from your DTP application
+in the required version.
+
+## Verification in Adobe Acrobat Pro (optional)
+
+Turn on **Verify in Acrobat** (or use the button next to a processed file) – Acrobat Preflight checks the
+file and the result is added to the certificate. On first use macOS asks whether PDF certifikát may
+control Acrobat – confirm with **OK** (or System Settings › Privacy & Security › Automation).
+
+## Digital signature (optional)
+
+Turn on **Digitally sign** and in Settings on the **Signature** tab choose your digital ID from Acrobat
+(a .p12/.pfx file), enter the password and click **Check password**. The password can be stored in the
+macOS Keychain. On first use (and after an update) macOS may ask for Keychain access – confirm with
+**Always Allow**. On every Mac the digital ID of the logged-in user is used.
+
+## Uninstall
+
+Drag **PDF certifikát** from Applications to the Trash. To remove the settings as well, delete the folder
+`~/Library/Application Support/PDFXCert`.
