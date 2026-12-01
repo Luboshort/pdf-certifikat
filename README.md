@@ -90,10 +90,14 @@ V Nastavení lze zapnout další funkce (ve výchozím stavu jsou vypnuté):
 
 - **Kontrola:** technické barvy (výsek, lak, bílá…) – nepočítají se do krytí a nepřevádějí se;
   nejmenší tiskový bod; kontrola černé u velkých ploch; texty v křivkách (živý text v čistém formátu
-  je chyba a PDF se nevytvoří, informace mimo formát se nekontrolují).
+  je chyba a PDF se nevytvoří, informace mimo formát se nekontrolují); bezpečná zóna u ořezu; bílý
+  (negativní) text a linky; skrytý obsah (neviditelný text, objekty mimo stránku, skryté vrstvy);
+  prázdné stránky, počet stran a orientace.
 - **Převod:** šedé tóny z CMY na jen K; sloučení přímých barev se stejným názvem (PANTONE 185 C =
   Pantone 185C); opravy přetisku (bílá, černý text a linky, barevné objekty); dopočet chybějícího
   TrimBoxu z ořezových značek nebo z názvu souboru; zmenšení obrázků s vysokým rozlišením.
+- **Výstupní podmínka:** popisky výstupní podmínky PDF/X se sjednotí podle registru ICC (např. „FOGRA39“
+  místo „Coated FOGRA39 (ISO 12647-2:2004)“ z InDesignu) – ve výchozím stavu zapnuto, profil se nemění.
 
 ## Ověření v Adobe Acrobat Pro (volitelné)
 

@@ -93,10 +93,14 @@ More functions can be turned on in Settings (they are off by default):
 
 - **Inspection:** technical inks (die cut, varnish, white…) – not counted in ink coverage and not
   converted; minimum printable dot; black check on large areas; text as outlines (live text within
-  the trimmed size is an error and no PDF is created, information outside the trim is not checked).
+  the trimmed size is an error and no PDF is created, information outside the trim is not checked); safe
+  zone at the trim; white (reversed) text and lines; hidden content (invisible text, objects outside the
+  page, hidden layers); blank pages, page count and orientation.
 - **Conversion:** CMY greys to K only; merging spot colours with the same name (PANTONE 185 C =
   Pantone 185C); overprint fixes (white, black text and lines, colour objects); deriving a missing
   TrimBox from crop marks or from the file name; downsampling high-resolution images.
+- **Output intent:** the PDF/X output intent labels are standardised according to the ICC registry (e.g.
+  “FOGRA39” instead of InDesign's “Coated FOGRA39 (ISO 12647-2:2004)”) – on by default, the profile is unchanged.
 
 ## Verification in Adobe Acrobat Pro (optional)
 
