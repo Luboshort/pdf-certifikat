@@ -74,6 +74,51 @@ Manual check: menu **PDF certifikát › Check for Updates…**
 Detailed settings (inspection limits, colour conversion, saving, signing, Acrobat) are opened with the
 **Edit…** buttons in the left panel or via **PDF certifikát › Settings…** (⌘,).
 
+### Queue and presets by file name
+
+The queue controls sit above the PDF list:
+
+- **Run immediately** – on: every added PDF is processed right away with the current preset.
+  Off: nothing starts on its own – a preset is preselected for each PDF by its file name and the file
+  waits to be started.
+- **▶ next to a file** (next to its preset) – runs only this file; if another one is running, this one comes next.
+  It works for an already processed file too – change the preset and ▶ processes it again.
+- **Run all** (the big ▶ button) – processes every waiting file, including cancelled ones.
+- **Pause** – suspends the file being processed and does not start further files; press again to resume.
+- **Stop** – ends the file being processed and cancels the rest of the queue.
+
+Next to each PDF name is the **preset** the file will be processed with. Click it to change it (this does not
+start the file). The colour shows how well the preset name matches the file name – the share of matching
+characters of the longer of both names:
+
+| Colour | Match | Example for the preset *test* |
+|---|---|---|
+| 🟢 green | 95 % or more | *test.pdf* |
+| 🟠 orange | 50–95 % | *test 96.pdf* (67 %) |
+| 🔴 red | 30–50 % | *test 96x36.pdf* (44 %) |
+| ⚪ grey | below 30 % – no match, the current preset is used | *cover.pdf* |
+| 🔵 blue | chosen manually | |
+
+Letter case, diacritics and separators (spaces, `_`, `-`) are ignored and word order does not matter. The
+preset menu next to a file shows the match percentage of every preset.
+
+### Loading and exporting presets
+
+Presets can be moved between computers as **`.pdfcpreset`** files:
+
+- **Export** – the **⋯** menu next to the preset or **File › Export Preset…** (⇧⌘E). The file name becomes
+  the preset name. All own presets can be exported at once, too.
+- **Load** – **File › Load Preset…** (⇧⌘I), or **drop the file anywhere on the app window** (or on the Dock
+  icon). The preset is saved with the others; an own preset with the same name is replaced.
+- **Show presets** – the **⋯** menu or **File › Show Presets** (⇧⌘P) opens the folder
+  `~/Library/Application Support/PDFXCert/Předvolby` in Finder. Every own preset is one `.pdfcpreset` file there
+  and **the file name is the preset name**. In Finder you can **delete** presets (delete the file), **add** them
+  (drop a file into the folder) and **rename** them – the app picks up the changes right away. A file with several
+  presets (export all) is split into separate files once it is in the folder. Built-in presets are not in the folder.
+  A preset deleted in the app goes to the Trash.
+- The digital ID and signing password are never exported. Paths that don't exist on another Mac (custom ICC
+  profile, output folder) are replaced with defaults on load.
+
 ### When the output PDF is not created
 
 With **missing or insufficient bleed** (artwork does not extend far enough beyond the trim, or the PDF

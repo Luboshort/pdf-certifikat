@@ -72,6 +72,51 @@ Podrobné nastavení (limity kontroly, převod barev, ukládání, podpis, Acrob
 
 Jazyk aplikace přepnete v horní liště okna vlevo, vedle názvu aplikace (**CZ | EN**).
 
+### Fronta a předvolby podle názvu souboru
+
+Nad seznamem PDF je ovládání fronty:
+
+- **Spustit ihned** – zapnuto: každé přidané PDF se hned zpracuje s aktuální předvolbou.
+  Vypnuto: nic se nespouští samo – ke každému PDF se předvybere předvolba podle názvu souboru
+  a soubor čeká na spuštění.
+- **▶ u souboru** (vedle předvolby) – spustí jen tento soubor; běží-li jiný, přijde na řadu hned po něm.
+  Funguje i u už zpracovaného souboru – změňte předvolbu a ▶ jej zpracuje znovu.
+- **Spustit vše** (velké tlačítko ▶) – zpracuje všechny čekající soubory, i zrušené.
+- **Pauza** – pozastaví zpracovávaný soubor a další nezačne; dalším stiskem pokračuje.
+- **Stop** – ukončí zpracovávaný soubor a zruší zbytek fronty.
+
+Vedle názvu každého PDF je **předvolba**, se kterou se soubor zpracuje. Kliknutím ji změníte (soubor se tím
+nespouští). Barva ukazuje shodu názvu předvolby s názvem souboru – podíl shodných znaků z delšího
+z obou názvů:
+
+| Barva | Shoda | Příklad pro předvolbu *test* |
+|---|---|---|
+| 🟢 zelená | 95 % a víc | *test.pdf* |
+| 🟠 oranžová | 50–95 % | *test 96.pdf* (67 %) |
+| 🔴 červená | 30–50 % | *test 96x36.pdf* (44 %) |
+| ⚪ šedá | pod 30 % – bez shody, použije se aktuální předvolba | *obal.pdf* |
+| 🔵 modrá | vybráno ručně | |
+
+Velikost písmen, diakritika a oddělovače (mezery, `_`, `-`) se při porovnání nerozlišují, na pořadí slov
+nezáleží. Nabídka předvoleb u souboru ukazuje u každé předvolby procento shody.
+
+### Načtení a export předvoleb
+
+Předvolby lze přenášet mezi počítači jako soubory **`.pdfcpreset`**:
+
+- **Export** – menu **⋯** u předvolby nebo **Soubor › Exportovat předvolbu…** (⇧⌘E). Název souboru je
+  názvem předvolby. Lze exportovat i všechny vlastní předvolby najednou.
+- **Načtení** – **Soubor › Načíst předvolbu…** (⇧⌘I), nebo soubor **přetáhněte kamkoli do okna** aplikace
+  (i na ikonu v Docku). Předvolba se uloží mezi ostatní; stejnojmenná vlastní předvolba se nahradí.
+- **Zobrazit předvolby** – menu **⋯** nebo **Soubor › Zobrazit předvolby** (⇧⌘P) otevře ve Finderu složku
+  `~/Library/Application Support/PDFXCert/Předvolby`. Každá vlastní předvolba je v ní jeden soubor `.pdfcpreset`
+  a **název souboru je název předvolby**. Ve Finderu můžete předvolby **mazat** (smazat soubor), **přidávat**
+  (přetáhnout soubor do složky) i **přejmenovávat** – aplikace změny hned načte. Soubor s více předvolbami
+  (export všech) se po vložení do složky rozdělí na samostatné soubory. Vestavěné předvolby ve složce nejsou.
+  Předvolba smazaná v aplikaci jde do Koše.
+- Digitální ID a heslo podpisu se nikdy neexportují. Cesty, které na jiném Macu neexistují (vlastní ICC profil,
+  výstupní složka), se při načtení nahradí výchozími.
+
 ### Kdy se výstupní PDF nevytvoří
 
 Při **chybějící nebo menší spadávce**, než je požadovaná (grafika nepokračuje za ořez dost daleko, nebo
