@@ -117,6 +117,21 @@ Předvolby lze přenášet mezi počítači jako soubory **`.pdfcpreset`**:
 - Digitální ID a heslo podpisu se nikdy neexportují. Cesty, které na jiném Macu neexistují (vlastní ICC profil,
   výstupní složka), se při načtení nahradí výchozími.
 
+### Předvolby z tabulky (i s pomocí Claude)
+
+Menu **⋯ › Exportovat podklady pro tabulku předvoleb…** vytvoří složku se třemi soubory:
+`podklady.json` (popis všech položek předvolby **této verze** aplikace – klíče, typy, rozsahy, povolené
+hodnoty, tiskové podmínky), skript `make_presets.py` a návod `NAVOD.md`.
+
+- **S Claude:** do nové konverzace přiložte tabulku (např. tiskárny s odkazy na jejich specifikace PDF)
+  a tyto tři soubory. Claude podle návodu projde odkazy, připraví kontrolní tabulku se zdroji a po
+  odsouhlasení vytvoří předvolby.
+- **Bez AI:** `python3 make_presets.py tabulka.xlsx --schema podklady.json` (prázdnou šablonu vytvoří
+  `--template sablona.xlsx`).
+- Výsledný `_vsechny_predvolby.pdfcpreset` přetáhněte do okna aplikace – načtou se všechny předvolby.
+- **Po aktualizaci aplikace** podklady exportujte znovu – budou obsahovat i nové položky. Dříve
+  vytvořené předvolby zůstávají platné (chybějící položky dostanou výchozí hodnotu).
+
 ### Kdy se výstupní PDF nevytvoří
 
 Při **chybějící nebo menší spadávce**, než je požadovaná (grafika nepokračuje za ořez dost daleko, nebo

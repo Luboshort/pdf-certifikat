@@ -119,6 +119,21 @@ Presets can be moved between computers as **`.pdfcpreset`** files:
 - The digital ID and signing password are never exported. Paths that don't exist on another Mac (custom ICC
   profile, output folder) are replaced with defaults on load.
 
+### Presets from a table (also with Claude)
+
+The **⋯ › Export reference for a preset table…** menu creates a folder with three files: `podklady.json`
+(every preset setting of **this version** of the app – keys, types, ranges, allowed values, output
+conditions), the `make_presets.py` script and the `NAVOD.md` guide (in Czech).
+
+- **With Claude:** attach the table (e.g. printers with links to their PDF specifications) and these three
+  files to a new conversation. Following the guide, Claude goes through the links, prepares a review table
+  with sources and, once you approve it, creates the presets.
+- **Without AI:** `python3 make_presets.py table.xlsx --schema podklady.json` (`--template template.xlsx`
+  creates an empty template).
+- Drop the resulting `_vsechny_predvolby.pdfcpreset` onto the app window – all presets are loaded.
+- **After updating the app**, export the reference again – it will include new settings. Presets created
+  earlier stay valid (missing settings get default values).
+
 ### When the output PDF is not created
 
 With **missing or insufficient bleed** (artwork does not extend far enough beyond the trim, or the PDF
