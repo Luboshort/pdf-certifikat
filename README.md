@@ -2,7 +2,8 @@
 
 **Čeština** | [English](README.en.md)
 
-Kontrola a převod tiskových PDF do **PDF/X-1a, X-3 a X-4** pro tiskové podmínky FOGRA (výchozí FOGRA39).
+Kontrola a převod tiskových PDF do **PDF/X-1a, X-3 a X-4** pro tiskové podmínky FOGRA (výchozí FOGRA39)
+a Euroscale Coated v2.
 Hlídá krytí barvy, rozlišení obrázků, písma, linky, přetisk, spadávku, čistý formát podle názvu souboru,
 přímé barvy a strukturu PDF/X. Ke každému souboru vytvoří certifikát tiskové kontroly – volitelně ověřený
 v Adobe Acrobat Pro a elektronicky podepsaný.
@@ -131,6 +132,14 @@ hodnoty, tiskové podmínky), skript `make_presets.py` a návod `NAVOD.md`.
 - Výsledný `_vsechny_predvolby.pdfcpreset` přetáhněte do okna aplikace – načtou se všechny předvolby.
 - **Po aktualizaci aplikace** podklady exportujte znovu – budou obsahovat i nové položky. Dříve
   vytvořené předvolby zůstávají platné (chybějící položky dostanou výchozí hodnotu).
+
+### Euroscale Coated v2
+
+Tisková podmínka **Euroscale Coated v2** používá profil Adobe *EuroscaleCoated.icc* (celkové krytí 350 %,
+jasně bílý natíraný papír). Profil se s aplikací nedodává – instaluje se s aplikacemi Adobe (InDesign,
+Photoshop, Illustrator) a aplikace jej najde sama. Pokud jej na Macu nemáte, vložte soubor do
+`~/Library/ColorSync/Profiles`, nebo jej v Nastavení vyberte jako vlastní ICC profil. Podmínka není
+v registru ICC, proto se profil do PDF/X vždy vkládá.
 
 ### Kdy se výstupní PDF nevytvoří
 

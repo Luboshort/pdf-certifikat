@@ -3,7 +3,7 @@
 [Čeština](README.md) | **English**
 
 Checks and converts print PDFs to **PDF/X-1a, X-3 and X-4** for FOGRA printing conditions (FOGRA39 by
-default). It checks ink coverage, image resolution, fonts, lines, overprint, bleed, the trimmed size given
+default) and Euroscale Coated v2. It checks ink coverage, image resolution, fonts, lines, overprint, bleed, the trimmed size given
 in the file name, spot colours and the PDF/X structure. For every file it creates a print inspection
 certificate – optionally verified in Adobe Acrobat Pro and digitally signed.
 
@@ -133,6 +133,14 @@ conditions), the `make_presets.py` script and the `NAVOD.md` guide (in Czech).
 - Drop the resulting `_vsechny_predvolby.pdfcpreset` onto the app window – all presets are loaded.
 - **After updating the app**, export the reference again – it will include new settings. Presets created
   earlier stay valid (missing settings get default values).
+
+### Euroscale Coated v2
+
+The **Euroscale Coated v2** printing condition uses the Adobe profile *EuroscaleCoated.icc* (350 % total ink
+coverage, bright white coated stock). The profile is not shipped with the app – it is installed with Adobe
+applications (InDesign, Photoshop, Illustrator) and the app finds it on its own. If your Mac doesn't have it,
+put the file in `~/Library/ColorSync/Profiles` or choose it as a custom ICC profile in the Settings. The
+condition is not in the ICC registry, so the profile is always embedded in the PDF/X.
 
 ### When the output PDF is not created
 
