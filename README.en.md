@@ -74,12 +74,29 @@ Manual check: menu **PDF certifikát › Check for Updates…**
 Detailed settings (inspection limits, colour conversion, saving, signing, Acrobat) are opened with the
 **Edit…** buttons in the left panel or via **PDF certifikát › Settings…** (⌘,).
 
+### When the output PDF is not created
+
+With **missing or insufficient bleed** (artwork does not extend far enough beyond the trim, or the PDF
+has a smaller bleed set than required) or **fonts not embedded**, the output PDF is never created – only the certificate describing the error. Other errors
+block the output only when *Don't create PDF on errors* is on.
+
 ### PDF/X versions
 
 A regular PDF is converted to the chosen standard. A file that already is PDF/X of a different version
 (e.g. PDF/X-4 while PDF/X-1a is selected) is **not converted** – the app reports an error and creates only
 the certificate. Choose the standard that matches the file, or export the file from your DTP application
 in the required version.
+
+### Optional checks and fixes
+
+More functions can be turned on in Settings (they are off by default):
+
+- **Inspection:** technical inks (die cut, varnish, white…) – not counted in ink coverage and not
+  converted; minimum printable dot; black check on large areas; text as outlines (live text within
+  the trimmed size is an error and no PDF is created, information outside the trim is not checked).
+- **Conversion:** CMY greys to K only; merging spot colours with the same name (PANTONE 185 C =
+  Pantone 185C); overprint fixes (white, black text and lines, colour objects); deriving a missing
+  TrimBox from crop marks or from the file name; downsampling high-resolution images.
 
 ## Verification in Adobe Acrobat Pro (optional)
 

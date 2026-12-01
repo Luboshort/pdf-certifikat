@@ -72,11 +72,28 @@ Podrobné nastavení (limity kontroly, převod barev, ukládání, podpis, Acrob
 
 Jazyk aplikace přepnete v horní liště okna vlevo, vedle názvu aplikace (**CZ | EN**).
 
+### Kdy se výstupní PDF nevytvoří
+
+Při **chybějící nebo menší spadávce**, než je požadovaná (grafika nepokračuje za ořez dost daleko, nebo
+je v PDF nastavená menší spadávka), nebo při **nevložených písmech** se výstupní PDF nevytvoří nikdy – vznikne jen certifikát s popisem chyby. Ostatní chyby
+výstup blokují, jen když je zapnuto *Při chybách PDF nevytvářet*.
+
 ### Verze PDF/X
 
 Běžné PDF aplikace převede do zvoleného standardu. Soubor, který už je PDF/X jiné verze (např. PDF/X-4
 při zvoleném PDF/X-1a), se **nepřevádí** – aplikace ohlásí chybu a vytvoří jen certifikát. Zvolte
 standard odpovídající souboru, nebo soubor exportujte z DTP v požadované verzi.
+
+### Volitelné kontroly a opravy
+
+V Nastavení lze zapnout další funkce (ve výchozím stavu jsou vypnuté):
+
+- **Kontrola:** technické barvy (výsek, lak, bílá…) – nepočítají se do krytí a nepřevádějí se;
+  nejmenší tiskový bod; kontrola černé u velkých ploch; texty v křivkách (živý text v čistém formátu
+  je chyba a PDF se nevytvoří, informace mimo formát se nekontrolují).
+- **Převod:** šedé tóny z CMY na jen K; sloučení přímých barev se stejným názvem (PANTONE 185 C =
+  Pantone 185C); opravy přetisku (bílá, černý text a linky, barevné objekty); dopočet chybějícího
+  TrimBoxu z ořezových značek nebo z názvu souboru; zmenšení obrázků s vysokým rozlišením.
 
 ## Ověření v Adobe Acrobat Pro (volitelné)
 
