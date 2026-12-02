@@ -102,6 +102,21 @@ characters of the longer of both names:
 Letter case, diacritics and separators (spaces, `_`, `-`) are ignored and word order does not matter. The
 preset menu next to a file shows the match percentage of every preset.
 
+**Edit preset…** (right-click the file or use the preset menu next to it) opens the preset's settings in the
+left panel (the **Edit…** window then edits the same):
+
+- **Done – these PDFs only** – the change applies only to the selected PDFs; the preset shows *modified* and
+  a pencil. The preset itself stays unchanged. Choosing another preset for the file discards the change.
+- **Save to “…”** – the preset is saved and changes for every PDF that uses it (PDFs with their own change
+  keep it).
+- **Save as new…** – a new preset is created and the selected PDFs get it.
+- **Cancel** – the changes are discarded.
+
+**Selecting and removing:** ⌘-click adds a file to the selection, ⇧-click selects a range. The trash button
+in the toolbar (or ⌫) removes the selected files from the queue, with no selection the whole queue – always
+after confirmation. Files on disk and results are not deleted. Drag the handle between the panels to resize
+them (double-click resets the widths); hovering shows the full file name.
+
 ### Loading and exporting presets
 
 Presets can be moved between computers as **`.pdfcpreset`** files:

@@ -101,6 +101,21 @@ z obou názvů:
 Velikost písmen, diakritika a oddělovače (mezery, `_`, `-`) se při porovnání nerozlišují, na pořadí slov
 nezáleží. Nabídka předvoleb u souboru ukazuje u každé předvolby procento shody.
 
+**Upravit předvolbu…** (pravým tlačítkem na souboru nebo v nabídce předvolby u souboru) otevře nastavení
+předvolby v levém panelu (i okno **Upravit…** pak upravuje totéž):
+
+- **Hotovo – jen pro tato PDF** – úprava platí jen pro vybraná PDF; u předvolby se objeví *upraveno* a tužka.
+  Předvolba zůstane beze změny. Výběrem jiné předvolby u souboru se úprava zruší.
+- **Uložit do „…“** – předvolba se uloží a změní se pro všechna PDF, která ji mají zvolenou
+  (PDF s vlastní úpravou si ji ponechají).
+- **Uložit jako novou…** – vznikne nová předvolba a vybraná PDF ji dostanou.
+- **Zrušit** – úpravy se zahodí.
+
+**Výběr a mazání:** ⌘-klik přidá soubor do výběru, ⇧-klik vybere rozsah. Koš v liště (nebo ⌫) smaže
+z fronty vybrané soubory, bez výběru celou frontu – vždy s potvrzením. Soubory na disku ani výsledky
+se nemažou. Hranici mezi panely posunete tažením úchytu mezi nimi (dvojklik vrátí výchozí šířky); celý
+název souboru se ukáže i po najetí myší.
+
 ### Načtení a export předvoleb
 
 Předvolby lze přenášet mezi počítači jako soubory **`.pdfcpreset`**:
