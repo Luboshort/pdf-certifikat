@@ -83,7 +83,8 @@ The queue controls sit above the PDF list:
   waits to be started.
 - **▶ next to a file** (next to its preset) – runs only this file; if another one is running, this one comes next.
   It works for an already processed file too – change the preset and ▶ processes it again.
-- **Run all** (the big ▶ button) – processes every waiting file, including cancelled ones.
+- **Run all** (the big ▶ button) – processes every waiting file, including cancelled ones. When everything is
+  done, it processes all files again (e.g. after changing the settings or the language).
 - **Pause** – suspends the file being processed and does not start further files; press again to resume.
 - **Stop** – ends the file being processed and cancels the rest of the queue.
 

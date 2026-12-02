@@ -82,7 +82,8 @@ Nad seznamem PDF je ovládání fronty:
   a soubor čeká na spuštění.
 - **▶ u souboru** (vedle předvolby) – spustí jen tento soubor; běží-li jiný, přijde na řadu hned po něm.
   Funguje i u už zpracovaného souboru – změňte předvolbu a ▶ jej zpracuje znovu.
-- **Spustit vše** (velké tlačítko ▶) – zpracuje všechny čekající soubory, i zrušené.
+- **Spustit vše** (velké tlačítko ▶) – zpracuje všechny čekající soubory, i zrušené. Když je vše hotové,
+  zpracuje znovu všechny soubory (např. po změně nastavení nebo jazyka).
 - **Pauza** – pozastaví zpracovávaný soubor a další nezačne; dalším stiskem pokračuje.
 - **Stop** – ukončí zpracovávaný soubor a zruší zbytek fronty.
 
