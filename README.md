@@ -149,6 +149,23 @@ hodnoty, tiskové podmínky), skript `make_presets.py` a návod `NAVOD.md`.
 - **Po aktualizaci aplikace** podklady exportujte znovu – budou obsahovat i nové položky. Dříve
   vytvořené předvolby zůstávají platné (chybějící položky dostanou výchozí hodnotu).
 
+### Výstupní záměr a kontrola ICC profilu
+
+V levém panelu je karta **Výstupní záměr** s nabídkou **ICC profil**:
+
+- **Tiskové podmínky** (FOGRA39, FOGRA51…) – kontroluje se podmínka: projde PDF s jakýmkoli profilem
+  téže podmínky (např. ISO Coated v2 i Coated FOGRA39).
+- **Profily v tomto Macu** – všechny CMYK profily nainstalované v ColorSync a ve složkách Adobe
+  (`/Library/Application Support/Adobe/Color/Profiles` i `Recommended`), nebo **Vybrat soubor…**.
+  U konkrétního profilu se **kontroluje přesná shoda profilu v PDF**: výstupní záměr musí obsahovat tentýž
+  profil (stejné ID podle ICC), nebo profil se stejným popisem. Jiný profil = chyba *jiný ICC profil*
+  (se zapnutým převodem CMYK se data převedou), shoda se zapíše jako informace. PDF bez výstupního záměru
+  dostane zvolený profil.
+- Profil odpovídající známé podmínce (např. *Coated FOGRA39*) dostane její registrované popisky, jiný profil
+  se do PDF/X zapíše pod svým popisem a vloží se. Výstup má v názvu popis profilu
+  (např. `_PDFX4_ISOCoatedv2300ECI`).
+- V předvolbě se ukládá cesta k profilu; na jiném Macu se najde profil stejného názvu.
+
 ### Euroscale Coated v2
 
 Tisková podmínka **Euroscale Coated v2** používá profil Adobe *EuroscaleCoated.icc* (celkové krytí 350 %,

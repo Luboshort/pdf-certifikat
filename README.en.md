@@ -150,6 +150,23 @@ conditions), the `make_presets.py` script and the `NAVOD.md` guide (in Czech).
 - **After updating the app**, export the reference again – it will include new settings. Presets created
   earlier stay valid (missing settings get default values).
 
+### Output intent and ICC profile check
+
+The left panel has an **Output intent** card with the **ICC profile** menu:
+
+- **Printing conditions** (FOGRA39, FOGRA51…) – the condition is checked: a PDF with any profile of the
+  same condition passes (e.g. ISO Coated v2 as well as Coated FOGRA39).
+- **Profiles on this Mac** – all CMYK profiles installed in ColorSync and in the Adobe folders
+  (`/Library/Application Support/Adobe/Color/Profiles` and `Recommended`), or **Choose file…**. With a
+  specific profile **the exact profile in the PDF is checked**: the output intent must contain the same
+  profile (same ICC profile ID) or a profile with the same description. A different profile = error
+  *different ICC profile* (with CMYK conversion on, the data are converted); a match is recorded as
+  information. PDFs without an output intent get the chosen profile.
+- A profile matching a known condition (e.g. *Coated FOGRA39*) gets its registered labels; any other profile
+  is written to the PDF/X under its own description and embedded. The output name contains the profile
+  description (e.g. `_PDFX4_ISOCoatedv2300ECI`).
+- A preset stores the path to the profile; on another Mac a profile with the same file name is used.
+
 ### Euroscale Coated v2
 
 The **Euroscale Coated v2** printing condition uses the Adobe profile *EuroscaleCoated.icc* (350 % total ink
