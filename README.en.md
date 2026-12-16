@@ -188,6 +188,27 @@ A regular PDF is converted to the chosen standard. A file that already is PDF/X 
 the certificate. Choose the standard that matches the file, or export the file from your DTP application
 in the required version.
 
+### Total ink coverage (TAC) tolerance
+
+Coverage just above the limit is not an error: within the tolerance (default **+5 %**, e.g. up to 335 %
+with a 330 % limit) it is only recorded as information, even on a large area. Measuring on a raster varies
+by a few percent at edges, in gradients and after colour conversion, and such a difference is negligible in
+print. Above the limit + tolerance the size of the area decides, as a **percentage of the measured page area**
+(setting *TAC error above … % of area*, default **0.01 %**): a larger area = error, smaller = warning. The
+percentage works the same for A4 (0.01 % ≈ 6 mm²) and a 3 × 4 m billboard (≈ 1,200 mm²). Sensible range
+0.00–1.00 %: 0 = error at any area, 0.01 % regular print, 0.05–0.1 % large format. Set the
+tolerance next to TAC in the left panel (0 = exact limit). Limit + tolerance never exceeds 400 % (with a 398 %
+limit the tolerance is at most 2 %).
+
+When coverage reports nothing else (no error, no tolerance note), the information includes a summary, e.g.
+*Max. coverage 371 % (page 1) · limit 330 % + tolerance 5 % = 335 %*; the page preview shows the limit with
+tolerance too. The coverage map marks areas above limit + tolerance in magenta.
+
+The share of the area above the limit is shown wherever coverage exceeds it: in the finding (error, warning
+and the tolerance note, e.g. *Coverage up to 333 % – above the 330 % limit on 0.1465 % of the area (91.4 mm²),
+but within the +5 % tolerance*), in the page list of the result (orange within tolerance, red above limit +
+tolerance), in the page preview header, in the report and next to the page previews in the certificate.
+
 ### Optional checks and fixes
 
 More functions can be turned on in Settings (they are off by default):
@@ -199,7 +220,9 @@ More functions can be turned on in Settings (they are off by default):
   page, hidden layers); blank pages, page count and orientation.
 - **Conversion:** CMY greys to K only; merging spot colours with the same name (PANTONE 185 C =
   Pantone 185C); overprint fixes (white, black text and lines, colour objects); deriving a missing
-  TrimBox from crop marks or from the file name; downsampling high-resolution images.
+  TrimBox from crop marks or from the file name; downsampling high-resolution images; **upsampling
+  images below the minimum** – images below the resolution error threshold are resampled exactly to it
+  (adds no detail, only meets the printer's requirement; the report and certificate say so).
 - **Output intent:** the PDF/X output intent labels are standardised according to the ICC registry (e.g.
   “FOGRA39” instead of InDesign's “Coated FOGRA39 (ISO 12647-2:2004)”) – on by default, the profile is unchanged.
 

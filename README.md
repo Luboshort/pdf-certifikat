@@ -186,6 +186,25 @@ Běžné PDF aplikace převede do zvoleného standardu. Soubor, který už je PD
 při zvoleném PDF/X-1a), se **nepřevádí** – aplikace ohlásí chybu a vytvoří jen certifikát. Zvolte
 standard odpovídající souboru, nebo soubor exportujte z DTP v požadované verzi.
 
+### Tolerance celkového krytí (TAC)
+
+Krytí těsně nad limitem není chyba: v toleranci (výchozí **+5 %**, např. do 335 % při limitu 330 %)
+se zapíše jen jako informace, i na velké ploše. Měření z rastru má na hranách, v přechodech a po převodu
+barev výkyvy o jednotky procent a v tisku je takový rozdíl zanedbatelný. Nad limitem + tolerancí rozhoduje
+velikost plochy v **procentech měřené plochy stránky** (nastavení *Chyba TAC nad … % plochy*,
+výchozí **0,01 %**): větší plocha = chyba, menší = varování. Procento platí stejně pro A4 (0,01 % ≈ 6 mm²)
+i billboard 3 × 4 m (≈ 1 200 mm²). Rozumné rozpětí 0,00–1,00 %: 0 = chyba při jakékoli ploše, 0,01 % běžný tisk,
+0,05–0,1 % velkoformát. Toleranci nastavíte u TAC v levém panelu (0 = přesný limit).
+Limit + tolerance nikdy nepřekročí 400 % (při limitu 398 % je tolerance nejvýš 2 %).
+
+Když krytí nic nehlásí (ani chybu, ani toleranci), je v informacích souhrn, např. *Max. krytí 371 % (strana 1)
+· limit 330 % + tolerance 5 % = 335 %*; limit s tolerancí ukazuje i náhled stránky. Mapa krytí vyznačí purpurově plochy nad limitem + tolerancí.
+
+Kolik procent plochy je nad limitem, se vypíše všude, kde krytí limit překročí: v nálezu (chyba, varování
+i informace o toleranci, např. *Krytí až 333 % – nad limitem 330 % na 0,1465 % plochy (91,4 mm²), ale
+v toleranci +5 %*), v seznamu stránek ve výsledku (oranžově v toleranci, červeně nad limitem + tolerancí),
+v záhlaví náhledu stránky, v protokolu a u náhledů stránek v certifikátu.
+
 ### Volitelné kontroly a opravy
 
 V Nastavení lze zapnout další funkce (ve výchozím stavu jsou vypnuté):
@@ -197,7 +216,9 @@ V Nastavení lze zapnout další funkce (ve výchozím stavu jsou vypnuté):
   prázdné stránky, počet stran a orientace.
 - **Převod:** šedé tóny z CMY na jen K; sloučení přímých barev se stejným názvem (PANTONE 185 C =
   Pantone 185C); opravy přetisku (bílá, černý text a linky, barevné objekty); dopočet chybějícího
-  TrimBoxu z ořezových značek nebo z názvu souboru; zmenšení obrázků s vysokým rozlišením.
+  TrimBoxu z ořezových značek nebo z názvu souboru; zmenšení obrázků s vysokým rozlišením; **zvětšení
+  obrázků pod minimum** – obrázky pod hranicí chyby rozlišení se převzorkují přesně na ni (nepřidá to
+  detaily, jen splní požadavek tiskárny; v protokolu a certifikátu je to uvedeno).
 - **Výstupní podmínka:** popisky výstupní podmínky PDF/X se sjednotí podle registru ICC (např. „FOGRA39“
   místo „Coated FOGRA39 (ISO 12647-2:2004)“ z InDesignu) – ve výchozím stavu zapnuto, profil se nemění.
 
