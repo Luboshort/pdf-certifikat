@@ -206,8 +206,8 @@ tolerance too. The coverage map marks areas above limit + tolerance in magenta.
 
 The share of the area above the limit is shown wherever coverage exceeds it: in the finding (error, warning
 and the tolerance note, e.g. *Coverage up to 333 % – above the 330 % limit on 0.1465 % of the area (91.4 mm²),
-but within the +5 % tolerance*), in the page list of the result (orange within tolerance, red above limit +
-tolerance), in the page preview header, in the report and next to the page previews in the certificate.
+but within the +5 % tolerance*), in the page list of the result (red = error, orange = warning, grey = within tolerance; the pages follow
+the All / Errors / Warnings / Info filter like the findings), in the page preview header, in the report and next to the page previews in the certificate.
 
 ### Optional checks and fixes
 

@@ -202,7 +202,8 @@ Když krytí nic nehlásí (ani chybu, ani toleranci), je v informacích souhrn,
 
 Kolik procent plochy je nad limitem, se vypíše všude, kde krytí limit překročí: v nálezu (chyba, varování
 i informace o toleranci, např. *Krytí až 333 % – nad limitem 330 % na 0,1465 % plochy (91,4 mm²), ale
-v toleranci +5 %*), v seznamu stránek ve výsledku (oranžově v toleranci, červeně nad limitem + tolerancí),
+v toleranci +5 %*), v seznamu stránek ve výsledku (červeně chyba, oranžově varování, šedě v toleranci; stránky se řídí filtrem
+Vše / Chyby / Varování / Info stejně jako nálezy),
 v záhlaví náhledu stránky, v protokolu a u náhledů stránek v certifikátu.
 
 ### Volitelné kontroly a opravy
