@@ -219,7 +219,9 @@ V Nastavení lze zapnout další funkce (ve výchozím stavu jsou vypnuté):
   Pantone 185C); opravy přetisku (bílá, černý text a linky, barevné objekty); dopočet chybějícího
   TrimBoxu z ořezových značek nebo z názvu souboru; zmenšení obrázků s vysokým rozlišením; **zvětšení
   obrázků pod minimum** – obrázky pod hranicí chyby rozlišení se převzorkují přesně na ni (nepřidá to
-  detaily, jen splní požadavek tiskárny; v protokolu a certifikátu je to uvedeno).
+  detaily, jen splní požadavek tiskárny; v protokolu a certifikátu je to uvedeno). Fotografie bikubicky;
+  indexované, 1bitové, masky a přímé barvy nejbližším sousedem (paleta a hodnoty zůstanou); vložené
+  obrázky se převedou na běžné. Kontrola i zvětšení mají toleranci 0,5 ppi (299,6 ppi = 300 ppi).
 - **Výstupní podmínka:** popisky výstupní podmínky PDF/X se sjednotí podle registru ICC (např. „FOGRA39“
   místo „Coated FOGRA39 (ISO 12647-2:2004)“ z InDesignu) – ve výchozím stavu zapnuto, profil se nemění.
 

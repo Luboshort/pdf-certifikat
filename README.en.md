@@ -222,7 +222,9 @@ More functions can be turned on in Settings (they are off by default):
   Pantone 185C); overprint fixes (white, black text and lines, colour objects); deriving a missing
   TrimBox from crop marks or from the file name; downsampling high-resolution images; **upsampling
   images below the minimum** – images below the resolution error threshold are resampled exactly to it
-  (adds no detail, only meets the printer's requirement; the report and certificate say so).
+  (adds no detail, only meets the printer's requirement; the report and certificate say so). Photos
+  bicubically; indexed, 1-bit, masks and spot colours by nearest neighbour (palette and values kept);
+  inline images are turned into regular ones. Check and upsampling allow 0.5 ppi (299.6 ppi = 300 ppi).
 - **Output intent:** the PDF/X output intent labels are standardised according to the ICC registry (e.g.
   “FOGRA39” instead of InDesign's “Coated FOGRA39 (ISO 12647-2:2004)”) – on by default, the profile is unchanged.
 
