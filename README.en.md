@@ -228,6 +228,15 @@ More functions can be turned on in Settings (they are off by default):
 - **Output intent:** the PDF/X output intent labels are standardised according to the ICC registry (e.g.
   “FOGRA39” instead of InDesign's “Coated FOGRA39 (ISO 12647-2:2004)”) – on by default, the profile is unchanged.
 
+## Speed
+
+The inspection uses all cores of the Mac: pages are rasterised and measured concurrently, the overprint
+map is computed only for pages with overprint and the comparison with the original runs alongside the
+coverage measurement. The inspection result, previews and certificate are the same as before – only the
+speed changes. The number of concurrent pages follows the Mac's memory (large format can take several GB
+per page), so a single-page billboard speeds up less than a multi-page brochure. The PDF/X conversion
+itself runs on one core.
+
 ## Verification in Adobe Acrobat Pro (optional)
 
 Turn on **Verify in Acrobat** (or use the button next to a processed file) – Acrobat Preflight checks the

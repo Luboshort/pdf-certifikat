@@ -225,6 +225,14 @@ V Nastavení lze zapnout další funkce (ve výchozím stavu jsou vypnuté):
 - **Výstupní podmínka:** popisky výstupní podmínky PDF/X se sjednotí podle registru ICC (např. „FOGRA39“
   místo „Coated FOGRA39 (ISO 12647-2:2004)“ z InDesignu) – ve výchozím stavu zapnuto, profil se nemění.
 
+## Rychlost
+
+Kontrola využívá všechna jádra Macu: stránky se rastrují a měří souběžně, mapa přetisku se počítá jen
+pro stránky s přetiskem a porovnání s originálem běží zároveň s měřením krytí. Výsledek kontroly,
+náhledy i certifikát jsou stejné jako dřív – mění se jen rychlost. Počet souběžných stránek se řídí
+pamětí Macu (velkoformát zabere až několik GB na stránku), takže jednostránkový billboard se zrychlí
+méně než vícestránková brožura. Samotný převod do PDF/X běží na jednom jádře.
+
 ## Ověření v Adobe Acrobat Pro (volitelné)
 
 Zapněte **Ověřit v Acrobatu** (nebo tlačítko u zpracovaného souboru) – proběhne kontrola v Preflightu
